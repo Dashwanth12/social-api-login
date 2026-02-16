@@ -24,8 +24,11 @@ function LoginPage() {
         setError("")
         setMessage("")
 
-        const { error } = await supabase.auth.signInWithOtp({
+        await supabase.auth.signInWithOtp({
             email,
+            options: {
+                emailRedirectTo: "https://social-api-login.vercel.app",
+            },
         })
 
         setLoading(false)
